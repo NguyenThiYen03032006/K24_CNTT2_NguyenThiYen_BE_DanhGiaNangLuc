@@ -1,6 +1,7 @@
 package vn.rikkei.cinemabox.booking;
 
 import org.springframework.stereotype.Service;
+import vn.rikkei.cinemabox.common.ResourceNotFoundException;
 
 @Service
 public class BookingService {
@@ -17,12 +18,11 @@ public class BookingService {
 
         return new BookingDetailResponse(
                 booking.getId(),
-                booking.getCustomer().getFullName(),
+                booking.customerName(),
                 booking.getShowtime().getMovie().getTitle(),
                 booking.getShowtime().getStartTime(),
                 booking.getQuantity(),
                 booking.getTotalAmount(),
-                booking.getStatus().toString()
-        );
+                booking.getStatus()
     }
 }

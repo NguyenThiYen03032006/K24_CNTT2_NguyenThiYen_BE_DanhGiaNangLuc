@@ -10,5 +10,6 @@ public class CustomerService{
     }
 
     public CustomerRepository getCustomerRepository() {
+        return customerRepository;
     }
 }

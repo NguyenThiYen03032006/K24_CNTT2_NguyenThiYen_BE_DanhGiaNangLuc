@@ -1,5 +1,8 @@
 package vn.rikkei.cinemabox.booking;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 public class BookingDetailResponse {
     private Long id;
     private String customerName;
