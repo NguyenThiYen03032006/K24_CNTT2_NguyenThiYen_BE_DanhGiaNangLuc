@@ -1,23 +1,27 @@
 package vn.rikkei.cinemabox.customer;
 
-public class CustomerResponse {
-    private Long id;
-    private String fullName;
-    private String email;
-    private String phone;
-    private String memberLevel;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import java.time.LocalDateTime;
 
-    public CustomerResponse(Long id, String fullName, String email, String phone, String memberLevel) {
-        this.id = id;
-        this.fullName = fullName;
-        this.email = email;
-        this.phone = phone;
-        this.memberLevel = memberLevel;
+/** DTO trả ra ngoài cho API khách hàng. Không trả entity trực tiếp từ controller. */
+public record CustomerResponse(
+        Long id,
+        String fullName,
+        String email,
+        String phone,
+        String memberLevel,
+        @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+        LocalDateTime createdAt) {
+
+    /** Chuyển từ entity Customer sang DTO. */
+    public static CustomerResponse from(Customer c) {
+        return new CustomerResponse(
+                c.getId(),
+                c.getFullName(),
+                c.getEmail(),
+                c.getPhone(),
+                c.getMemberLevel(),
+                c.getCreatedAt()
+        );
     }
-
-    public Long getId() { return id; }
-    public String getFullName() { return fullName; }
-    public String getEmail() { return email; }
-    public String getPhone() { return phone; }
-    public String getMemberLevel() { return memberLevel; }
 }

@@ -1,32 +1,30 @@
 package vn.rikkei.cinemabox.booking;
 
-import java.math.BigDecimal;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import java.time.LocalDateTime;
 
-public class BookingDetailResponse {
-    private Long id;
-    private String customerName;
-    private String movieTitle;
-    private LocalDateTime startTime;
-    private Integer quantity;
-    private BigDecimal totalAmount;
-    private String status;
+/** DTO chi tiết một vé cho GET /api/bookings/{id}. Không trả entity trực tiếp ra ngoài. */
+public record BookingDetailResponse(
+        Long id,
+        String customerName,
+        String movieTitle,
+        // Cố định định dạng yyyy-MM-ddTHH:mm:ss để không bị lược mất phần giây :00
+        @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+        LocalDateTime startTime,
+        Integer quantity,
+        Long totalAmount,
+        String status) {
 
-    public BookingDetailResponse(Long id, String customerName, String movieTitle, LocalDateTime startTime, Integer quantity, BigDecimal totalAmount, String status) {
-        this.id = id;
-        this.customerName = customerName;
-        this.movieTitle = movieTitle;
-        this.startTime = startTime;
-        this.quantity = quantity;
-        this.totalAmount = totalAmount;
-        this.status = status;
+    /** Chuyển từ entity Booking sang DTO bên trong transaction để đọc an toàn các quan hệ LAZY. */
+    public static BookingDetailResponse from(Booking booking) {
+        return new BookingDetailResponse(
+                booking.getId(),
+                booking.getCustomer().getFullName(),
+                booking.getShowtime().getMovie().getTitle(),
+                booking.getShowtime().getStartTime(),
+                booking.getQuantity(),
+                booking.getTotalAmount(),
+                booking.getStatus()
+        );
     }
-
-    public Long getId() { return id; }
-    public String getCustomerName() { return customerName; }
-    public String getMovieTitle() { return movieTitle; }
-    public LocalDateTime getStartTime() { return startTime; }
-    public Integer getQuantity() { return quantity; }
-    public BigDecimal getTotalAmount() { return totalAmount; }
-    public String getStatus() { return status; }
 }
