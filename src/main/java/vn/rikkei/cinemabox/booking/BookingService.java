@@ -18,11 +18,12 @@ public class BookingService {
 
         return new BookingDetailResponse(
                 booking.getId(),
-                booking.customerName(),
+                booking.getCustomer(),
                 booking.getShowtime().getMovie().getTitle(),
                 booking.getShowtime().getStartTime(),
                 booking.getQuantity(),
                 booking.getTotalAmount(),
                 booking.getStatus()
+        )
     }
 }
